@@ -1,0 +1,10 @@
+version: '3'
+services:
+  upbit-bot:
+    build: .
+    container_name: upbit-bot
+    restart: always             # 프로그램이 꺼지거나 NAS가 재부팅되면 자동으로 다시 켭니다.
+    environment:
+      - TZ=Asia/Seoul           # 로그 시간을 한국 시간으로 설정합니다.
+    volumes:
+      - ./:/app                 # NAS 폴더와 컨테이너 내부를 연결합니다.
